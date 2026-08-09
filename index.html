@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CampusKart — ICET Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#060d07;
+  --bg1:#091209;
+  --bg2:#0d1a0d;
+  --bg3:#122012;
+  --bg4:#1a2e1a;
+  --green:#2d7a22;
+  --green-light:#3da832;
+  --green-neon:#52d63f;
+  --green-glow:#7fff6a;
+  --yellow:#f5c842;
+  --yellow-light:#ffd95a;
+  --ivory:#f2ead8;
+  --ivory2:#d4c9a8;
+  --ivory3:#9c9078;
+  --ivory4:#5a5040;
+  --red:#d94f4f;
+  --border1:#162816;
+  --border2:#1f3a1f;
+  --border3:#2d5228;
+  --shadow-g:0 0 30px rgba(82,214,63,.12);
+  --shadow-y:0 0 20px rgba(245,200,66,.15);
+  --font-head:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --r:10px;
+  --r2:16px;
+  --r3:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--ivory);font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(45,122,34,.08),transparent),radial-gradient(ellipse 60% 40% at 100% 100%,rgba(245,200,66,.04),transparent);pointer-events:none;z-index:0}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+
+/* ─── LAYOUT ─── */
+.page{display:none;padding:72px 0 60px;min-height:100vh}
+.page.active{display:block}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+
+/* ─── NAVBAR ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(6,13,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border2)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--green-neon),var(--green));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:.85rem;color:#060d07;box-shadow:0 0 14px rgba(82,214,63,.35)}
+.logo-text{font-family:var(--font-head);font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.logo-text span{color:var(--green-neon)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 14px;border-radius:8px;font-size:.875rem;font-weight:500;color:var(--ivory3);cursor:pointer;border:none;background:none;transition:all .2s}
+.nav-link:hover,.nav-link.active{color:var(--ivory);background:var(--bg3)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-user{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;background:var(--bg3);border:1px solid var(--border2);border-radius:999px;cursor:pointer}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--green-neon),var(--green));display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#060d07;font-family:var(--font-mono)}
+.nav-name{font-size:.82rem;font-weight:500;color:var(--ivory2)}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--r);font-weight:600;font-size:.875rem;cursor:pointer;border:none;transition:all .2s;font-family:var(--font-body);white-space:nowrap}
+.btn-primary{background:var(--green-neon);color:#060d07;box-shadow:0 0 18px rgba(82,214,63,.25)}
+.btn-primary:hover{background:var(--green-glow);box-shadow:0 0 28px rgba(82,214,63,.4);transform:translateY(-1px)}
+.btn-yellow{background:var(--yellow);color:#060d07;box-shadow:var(--shadow-y)}
+.btn-yellow:hover{background:var(--yellow-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--green-neon);border:1px solid var(--green-neon)}
+.btn-outline:hover{background:rgba(82,214,63,.08)}
+.btn-ghost{background:transparent;color:var(--ivory3);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--ivory);border-color:var(--border3);background:var(--bg3)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(217,79,79,.4)}
+.btn-danger:hover{background:rgba(217,79,79,.08)}
+.btn-sm{padding:6px 14px;font-size:.8rem}
+.btn-lg{padding:12px 28px;font-size:1rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* ─── CARDS ─── */
+.card{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);overflow:hidden;transition:all .25s}
+.card:hover{border-color:var(--border3);box-shadow:var(--shadow-g);transform:translateY(-2px)}
+.card-pad{padding:20px}
+
+/* ─── FORMS ─── */
+.form-group{display:flex;flex-direction:column;gap:6px}
+.label{font-size:.72rem;font-weight:600;color:var(--ivory3);letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-mono)}
+.input,.textarea,.select{background:var(--bg1);border:1px solid var(--border2);color:var(--ivory);border-radius:var(--r);padding:10px 14px;font-size:.9rem;font-family:var(--font-body);width:100%;transition:border-color .2s,box-shadow .2s}
+.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--green-neon);box-shadow:0 0 0 3px rgba(82,214,63,.1)}
+.input::placeholder,.textarea::placeholder{color:var(--ivory4)}
+.textarea{resize:vertical;min-height:90px}
+.select{appearance:none;cursor:pointer}
+.input-wrap{position:relative}
+.input-wrap .input{padding-left:38px}
+.input-wrap .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ivory4);pointer-events:none}
+
+/* ─── BADGES ─── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:600;font-family:var(--font-mono)}
+.badge-g{background:rgba(82,214,63,.1);color:var(--green-neon);border:1px solid rgba(82,214,63,.2)}
+.badge-y{background:rgba(245,200,66,.1);color:var(--yellow);border:1px solid rgba(245,200,66,.2)}
+.badge-i{background:rgba(242,234,216,.07);color:var(--ivory2);border:1px solid rgba(242,234,216,.12)}
+.badge-r{background:rgba(217,79,79,.1);color:#e07070;border:1px solid rgba(217,79,79,.2)}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* ─── PRICE ─── */
+.price{font-family:var(--font-mono);font-weight:600;color:var(--yellow)}
+.price-lg{font-size:1.7rem}
+
+/* ─── SECTION TITLES ─── */
+.sec-title{font-family:var(--font-head);font-size:1.9rem;font-weight:800;color:var(--ivory);line-height:1.1}
+.sec-title em{color:var(--green-neon);font-style:normal}
+.sec-sub{color:var(--ivory3);font-size:.9rem;margin-top:6px}
+
+/* ─── DIVIDER ─── */
+.divider{height:1px;background:var(--border1);margin:20px 0}
+
+/* ─── STARS ─── */
+.stars{display:flex;gap:2px}
+.star{color:var(--yellow);font-size:.85rem}
+.star.empty{color:var(--ivory4)}
+
+/* ─── SKELETON ─── */
+@keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}
+.skel{background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 50%,var(--bg2) 75%);background-size:600px 100%;animation:shimmer 1.4s infinite;border-radius:8px}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.fade-up{animation:fadeUp .4s ease both}
+.fade-in{animation:fadeIn .3s ease both}
+.spinner{width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--green-neon);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+
+/* ─── MODAL ─── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r3);padding:28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:fadeUp .3s ease}
+
+/* ─── TOAST ─── */
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast{padding:12px 18px;border-radius:var(--r);font-size:.875rem;display:flex;align-items:center;gap:10px;animation:fadeUp .3s ease;max-width:320px;font-weight:500}
+.toast-success{background:#0d1a0d;border:1px solid var(--green);color:var(--ivory);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.toast-error{background:#180d0d;border:1px solid var(--red);color:var(--ivory);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+
+/* ─── EMPTY STATE ─── */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:14px;text-align:center}
+.empty-ico{font-size:3rem;opacity:.3}
+.empty h3{font-family:var(--font-head);font-size:1.3rem;color:var(--ivory2)}
+.empty p{color:var(--ivory4);font-size:.875rem}
+
+/* ─── LISTING CARD ─── */
+.listing-card{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);overflow:hidden;transition:all .25s;cursor:pointer;display:flex;flex-direction:column}
+.listing-card:hover{border-color:var(--border3);box-shadow:var(--shadow-g);transform:translateY(-3px)}
+.listing-card-img{height:170px;background:var(--bg3);position:relative;overflow:hidden;flex-shrink:0}
+.listing-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.listing-card:hover .listing-card-img img{transform:scale(1.06)}
+.listing-card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.listing-card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.listing-card-cat{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--ivory4);font-family:var(--font-mono)}
+.listing-card-title{font-size:.9rem;font-weight:600;color:var(--ivory);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.listing-card-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--border1);display:flex;align-items:center;justify-content:space-between}
+.listing-card-seller{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--ivory4)}
+.seller-mini-avatar{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--green-neon),var(--green));display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#060d07;flex-shrink:0}
+
+/* ─── CONDITION DOT ─── */
+.cond{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-family:var(--font-mono);font-weight:600;padding:2px 8px;border-radius:999px}
+.cond-new{color:#52d63f;background:rgba(82,214,63,.1);border:1px solid rgba(82,214,63,.2)}
+.cond-like-new{color:#a3e635;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.2)}
+.cond-good{color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2)}
+.cond-fair{color:#f97316;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2)}
+.cond-poor{color:#ef4444;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2)}
+
+/* ─── PAGE-SPECIFIC ─── */
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(45,122,34,.1),transparent)}
+.auth-box{width:100%;max-width:420px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r3);padding:32px}
+.auth-logo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:24px}
+.auth-logo-mark{width:52px;height:52px;background:linear-gradient(135deg,var(--green-neon),var(--green));border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:1.1rem;color:#060d07;box-shadow:0 0 24px rgba(82,214,63,.3)}
+.auth-title{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--ivory)}
+.auth-sub{font-size:.82rem;color:var(--ivory4);text-align:center}
+.auth-tabs{display:flex;background:var(--bg1);border:1px solid var(--border1);border-radius:var(--r);padding:3px;gap:3px;margin-bottom:20px}
+.auth-tab{flex:1;padding:8px;border-radius:8px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;font-family:var(--font-body)}
+.auth-tab.active{background:var(--green-neon);color:#060d07}
+.auth-tab:not(.active){background:transparent;color:var(--ivory4)}
+.demo-box{margin-top:14px;padding:10px 14px;background:rgba(82,214,63,.04);border:1px solid rgba(82,214,63,.15);border-radius:var(--r);font-size:.78rem;color:var(--ivory4)}
+.demo-box span{color:var(--green-neon);font-family:var(--font-mono)}
+
+/* HERO */
+.hero{padding:80px 0 60px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:rgba(82,214,63,.06);border:1px solid rgba(82,214,63,.2);border-radius:999px;font-size:.78rem;color:var(--green-neon);font-family:var(--font-mono);margin-bottom:20px}
+.hero-title{font-family:var(--font-head);font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;color:var(--ivory);line-height:1.05;margin-bottom:16px}
+.hero-title em{color:var(--green-neon);font-style:normal;text-shadow:0 0 40px rgba(82,214,63,.3)}
+.hero-sub{color:var(--ivory3);font-size:1.05rem;max-width:500px;margin:0 auto 32px;line-height:1.7}
+.search-bar{display:flex;max-width:560px;margin:0 auto 48px;gap:10px}
+.search-bar .input{flex:1;height:48px;font-size:.95rem}
+.search-bar .btn{height:48px;padding:0 24px}
+.stats-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--green-neon)}
+.stat-lbl{font-size:.75rem;color:var(--ivory4);margin-top:2px}
+
+/* CAT PILLS */
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:16px 0}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-pill{display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);color:var(--ivory3);font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.cat-pill:hover,.cat-pill.active{background:rgba(82,214,63,.08);border-color:var(--green-neon);color:var(--green-neon)}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filter-bar .input,.filter-bar .select{height:40px;font-size:.85rem}
+.filter-bar .input{flex:1;min-width:180px}
+
+/* DASHBOARD */
+.dash-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px}
+.dash-stat{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);padding:18px;display:flex;flex-direction:column;gap:6px}
+.dash-stat-val{font-family:var(--font-mono);font-size:1.6rem;font-weight:700}
+.dash-stat-lbl{font-size:.75rem;color:var(--ivory4)}
+.listing-row{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);padding:14px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.listing-row:hover{border-color:var(--border3)}
+.listing-row-thumb{width:56px;height:56px;border-radius:10px;background:var(--bg3);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.listing-row-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* PROFILE */
+.profile-header{background:linear-gradient(135deg,var(--bg2),rgba(45,122,34,.05));border:1px solid var(--border2);border-radius:var(--r3);padding:28px;margin-bottom:24px}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--green-neon),var(--green));display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:1.4rem;color:#060d07;box-shadow:0 0 20px rgba(82,214,63,.25)}
+
+/* DETAIL PAGE */
+.detail-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.detail-img{height:360px;background:var(--bg3);border-radius:var(--r2);overflow:hidden;border:1px solid var(--border2)}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+
+/* MESSAGES */
+.msg-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;height:calc(100vh - 160px);min-height:400px}
+.msg-list{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);overflow-y:auto}
+.msg-list-item{padding:14px;display:flex;gap:10px;align-items:center;cursor:pointer;border-bottom:1px solid var(--border1);transition:background .15s}
+.msg-list-item:hover,.msg-list-item.active{background:var(--bg3)}
+.msg-list-item.active{border-left:2px solid var(--green-neon)}
+.msg-window{background:var(--bg2);border:1px solid var(--border1);border-radius:var(--r2);display:flex;flex-direction:column}
+.msg-header{padding:14px 18px;border-bottom:1px solid var(--border1);display:flex;align-items:center;gap:10px}
+.msg-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg-bubble{max-width:68%;padding:9px 13px;border-radius:12px;font-size:.875rem;line-height:1.5}
+.msg-bubble.me{background:var(--green-neon);color:#060d07;align-self:flex-end;border-bottom-right-radius:3px}
+.msg-bubble.them{background:var(--bg3);color:var(--ivory);align-self:flex-start;border-bottom-left-radius:3px}
+.msg-input-row{padding:12px;border-top:1px solid var(--border1);display:flex;gap:10px}
+
+/* CREATE LISTING */
+.create-type-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
+.type-btn{padding:16px;border-radius:var(--r2);border:2px solid var(--border2);background:var(--bg1);cursor:pointer;text-align:left;transition:all .2s;font-family:var(--font-body)}
+.type-btn.active{border-color:var(--green-neon);background:rgba(82,214,63,.05)}
+.type-btn .type-ico{font-size:1.6rem;margin-bottom:6px;display:block}
+.type-btn .type-name{font-weight:600;color:var(--ivory);font-size:.9rem}
+.type-btn .type-desc{font-size:.75rem;color:var(--ivory4);margin-top:2px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cat-btn{padding:10px 12px;border-radius:var(--r);border:1px solid var(--border2);background:var(--bg1);cursor:pointer;display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;color:var(--ivory3);transition:all .2s;font-family:var(--font-body)}
+.cat-btn.active,.cat-btn:hover{border-color:var(--green-neon);color:var(--green-neon);background:rgba(82,214,63,.06)}
+.img-upload{border:2px dashed var(--border2);border-radius:var(--r2);padding:24px;text-align:center;cursor:pointer;transition:border-color .2s}
+.img-upload:hover{border-color:var(--green-neon)}
+.img-previews{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.img-prev-item{position:relative;width:72px;height:72px}
+.img-prev-item img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.img-prev-remove{position:absolute;top:-5px;right:-5px;width:18px;height:18px;background:var(--red);border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .msg-layout{grid-template-columns:1fr}
+  .hide-mob{display:none!important}
+  .hero-title{font-size:2rem}
+  .stats-row{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-mark">CK</div>
+      <div class="logo-text">Campus<span>Kart</span></div>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <button class="nav-link active" onclick="showPage('home');setActiveLink(this)">Home</button>
+      <button class="nav-link" onclick="showPage('marketplace');setActiveLink(this)">Marketplace</button>
+      <button class="nav-link" id="nav-create-btn" style="display:none" onclick="showPage('create');setActiveLink(this)">+ List</button>
+    </div>
+    <div class="nav-right">
+      <div id="nav-auth-btns">
+        <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Sign In</button>
+        <button class="btn btn-primary btn-sm" onclick="openAuth('register')" style="margin-left:6px">Join Now</button>
+      </div>
+      <div id="nav-user-wrap" style="display:none">
+        <div class="nav-user" onclick="showPage('dashboard')">
+          <div class="nav-avatar" id="nav-avatar-initials">--</div>
+          <span class="nav-name" id="nav-user-name">User</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="logout()">Out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     AUTH MODAL
+════════════════════════════════════════════════ -->
+<div class="modal-bg" id="auth-modal">
+  <div class="modal">
+    <div class="auth-logo">
+      <div class="auth-logo-mark">CK</div>
+      <div class="auth-title" id="auth-title">Welcome Back</div>
+      <div class="auth-sub" id="auth-sub">Sign in with your ICET email</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+    </div>
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group">
+          <label class="label">College Email</label>
+          <div class="input-wrap">
+            <svg class="ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            <input class="input" id="login-email" type="email" placeholder="name@icet.ac.in">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label">Password</label>
+          <input class="input" id="login-password" type="password" placeholder="Any password works">
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;height:44px" onclick="doLogin()">Sign In</button>
+      </div>
+      <div class="demo-box" style="margin-top:16px">
+        <span>Demo:</span> sanam.abdulsalam@icet.ac.in / any password
+      </div>
+    </div>
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group">
+          <label class="label">Full Name</label>
+          <input class="input" id="reg-name" type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label class="label">College Email</label>
+          <div class="input-wrap">
+            <svg class="ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            <input class="input" id="reg-email" type="email" placeholder="name@icet.ac.in">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label">Password</label>
+          <input class="input" id="reg-password" type="password" placeholder="Min 6 characters">
+        </div>
+        <div class="grid2">
+          <div class="form-group">
+            <label class="label">Department</label>
+            <select class="select" id="reg-dept">
+              <option value="">Select</option>
+              <option>CSE</option><option>CSE A</option>
+              <option>Cyber Security</option><option>AI</option>
+              <option>IT</option><option>ECE</option>
+              <option>EEE</option><option>ME</option><option>Civil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="label">Semester</label>
+            <select class="select" id="reg-sem">
+              <option value="">Sem</option>
+              <option>S1</option><option>S2</option><option>S3</option>
+              <option>S4</option><option>S5</option><option>S6</option>
+              <option>S7</option><option>S8</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;height:44px" onclick="doRegister()">Create Account</button>
+      </div>
+      <div class="demo-box" style="margin-top:16px">
+        <span>Note:</span> Any valid @icet.ac.in email can access the marketplace
+      </div>
+    </div>
+    <button onclick="closeModal('auth-modal')" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--ivory4);cursor:pointer;font-size:1.1rem">✕</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     RATE MODAL
+════════════════════════════════════════════════ -->
+<div class="modal-bg" id="rate-modal">
+  <div class="modal">
+    <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:16px;color:var(--ivory)">Rate Seller</h3>
+    <div id="rate-stars" style="display:flex;gap:6px;justify-content:center;margin-bottom:16px;font-size:1.8rem;cursor:pointer">
+      <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span>
+      <span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span>
+      <span onclick="setRating(5)">★</span>
+    </div>
+    <textarea class="textarea" id="rate-comment" placeholder="Share your experience (optional)..." style="margin-bottom:14px"></textarea>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeModal('rate-modal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="submitRating()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT MODAL
+════════════════════════════════════════════════ -->
+<div class="modal-bg" id="contact-modal">
+  <div class="modal">
+    <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:6px;color:var(--ivory)">Contact Seller</h3>
+    <p style="color:var(--ivory4);font-size:.85rem;margin-bottom:16px" id="contact-modal-sub">Send a message about this listing</p>
+    <textarea class="textarea" id="contact-message" placeholder="Hi! I'm interested in this. Is it still available?" style="margin-bottom:14px" rows="4"></textarea>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeModal('contact-modal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="sendContactMessage()">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge fade-up">
+        <span class="badge-dot" style="animation:pulse 2s infinite"></span>
+        ICET College Exclusive Marketplace
+      </div>
+      <h1 class="hero-title fade-up" style="animation-delay:.08s">
+        Your Campus.<br><em>Your Marketplace.</em>
+      </h1>
+      <p class="hero-sub fade-up" style="animation-delay:.16s">
+        Buy, sell notes, gadgets &amp; offer services — all within the ICET community. Verified students only.
+      </p>
+      <div class="search-bar fade-up" style="animation-delay:.24s">
+        <input class="input" id="hero-search" placeholder="Search notes, laptops, tutors, services…" onkeydown="if(event.key==='Enter'){doHeroSearch()}">
+        <button class="btn btn-primary" onclick="doHeroSearch()">Search</button>
+      </div>
+      <div class="stats-row fade-up" style="animation-delay:.32s">
+        <div class="stat"><div class="stat-val">25+</div><div class="stat-lbl">Live Listings</div></div>
+        <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">ICET Students</div></div>
+        <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">Categories</div></div>
+        <div class="stat"><div class="stat-val">100%</div><div class="stat-lbl">ICET Verified</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div style="padding:0 0 40px">
+    <div class="container">
+      <div class="cat-pills" id="home-cat-pills"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div>
+          <div class="sec-title" style="font-size:1.5rem">Latest <em>Listings</em></div>
+          <div class="sec-sub">Fresh drops from your batchmates</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showPage('marketplace');setActiveLink(document.querySelector('.nav-link:nth-child(2)'))">View All →</button>
+      </div>
+      <div class="grid-auto" id="home-listings"></div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div style="background:var(--bg1);border-top:1px solid var(--border1);border-bottom:1px solid var(--border1);padding:48px 0">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:32px">
+        <div class="sec-title">Why <em>CampusKart?</em></div>
+        <div class="sec-sub">Built for ICET students, by ICET students</div>
+      </div>
+      <div class="grid4">
+        ${['🔒 College Verified|Only @icet.ac.in emails. Real verified peers.',
+           '⚡ Instant Connect|Message sellers directly, get replies fast.',
+           '⭐ Trusted Reviews|Rate &amp; review after every deal.',
+           '💸 Student Prices|Fair deals within your own campus community.']
+          .map(f => {const[ico,rest]=f.split('|');const[t]=f.replace(ico+' ','').split('|');return`<div class="card card-pad fade-up"><div style="font-size:1.8rem;margin-bottom:10px">${ico.trim()}</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ivory);margin-bottom:6px">${t}</div><div style="font-size:.82rem;color:var(--ivory4);line-height:1.6">${rest}</div></div>`;}).join('')}
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="padding:60px 0;text-align:center">
+    <div class="container">
+      <div style="max-width:560px;margin:0 auto;background:linear-gradient(135deg,rgba(82,214,63,.06),rgba(245,200,66,.04));border:1px solid var(--border2);border-radius:var(--r3);padding:40px">
+        <div class="sec-title" style="margin-bottom:10px">Ready to <em>start trading?</em></div>
+        <p style="color:var(--ivory3);margin-bottom:24px">Join your batchmates on CampusKart today.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" onclick="openAuth('register')">Create Account</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('marketplace');setActiveLink(document.querySelector('.nav-link:nth-child(2)'))">Browse Listings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: MARKETPLACE
+════════════════════════════════════════════════ -->
+<div class="page" id="page-marketplace">
+  <div class="container" style="padding-top:28px;padding-bottom:40px">
+    <div style="margin-bottom:20px">
+      <h1 class="sec-title" style="font-size:1.8rem">Marketplace</h1>
+      <div id="mkt-count" class="sec-sub">Loading listings…</div>
+    </div>
+    <div class="filter-bar">
+      <input class="input" id="mkt-search" placeholder="Search listings…" oninput="renderMarketplace()">
+      <select class="select" id="mkt-sort" onchange="renderMarketplace()" style="width:auto;min-width:160px">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+      <select class="select" id="mkt-type" onchange="renderMarketplace()" style="width:auto;min-width:130px">
+        <option value="all">All Types</option>
+        <option value="product">Products</option>
+        <option value="service">Services</option>
+      </select>
+    </div>
+    <div class="cat-pills" id="mkt-cat-pills"></div>
+    <div class="grid-auto" id="mkt-listings"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: LISTING DETAIL
+════════════════════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div class="container" style="padding-top:24px;padding-bottom:48px">
+    <button class="btn btn-ghost btn-sm" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+    <div class="detail-grid" id="detail-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CREATE LISTING
+════════════════════════════════════════════════ -->
+<div class="page" id="page-create">
+  <div class="container" style="max-width:680px;padding-top:28px;padding-bottom:48px">
+    <h1 class="sec-title" style="font-size:1.8rem;margin-bottom:6px">Create <em>Listing</em></h1>
+    <p class="sec-sub" style="margin-bottom:28px">List your item or service for the ICET community</p>
+
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <!-- Type -->
+      <div class="card card-pad">
+        <div class="label" style="margin-bottom:12px">What are you listing?</div>
+        <div class="create-type-btns">
+          <button class="type-btn active" id="type-product" onclick="selectType('product')">
+            <span class="type-ico">📦</span>
+            <div class="type-name">Product</div>
+            <div class="type-desc">Physical item to sell</div>
+          </button>
+          <button class="type-btn" id="type-service" onclick="selectType('service')">
+            <span class="type-ico">⚡</span>
+            <div class="type-name">Service</div>
+            <div class="type-desc">Skill or service to offer</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="card card-pad">
+        <div class="label" style="margin-bottom:12px">Category *</div>
+        <div class="cat-grid" id="create-cats"></div>
+        <div class="form-group" style="margin-top:12px" id="subcat-wrap">
+          <label class="label">Subcategory</label>
+          <select class="select" id="create-subcat">
+            <option value="">Select subcategory (optional)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="card card-pad" style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group">
+          <label class="label">Title *</label>
+          <input class="input" id="c-title" placeholder="e.g. Engineering Maths Notes — Sem 3">
+        </div>
+        <div class="form-group">
+          <label class="label">Description *</label>
+          <textarea class="textarea" id="c-desc" rows="5" placeholder="Describe in detail…"></textarea>
+        </div>
+        <div class="grid2">
+          <div class="form-group">
+            <label class="label">Price (₹) *</label>
+            <input class="input" id="c-price" type="number" min="0" placeholder="0 = Free">
+          </div>
+          <div class="form-group" id="cond-wrap">
+            <label class="label">Condition</label>
+            <select class="select" id="c-cond">
+              <option value="new">New</option>
+              <option value="like-new">Like New</option>
+              <option value="good" selected>Good</option>
+              <option value="fair">Fair</option>
+              <option value="poor">Poor</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label">Tags (comma separated)</label>
+          <input class="input" id="c-tags" placeholder="e.g. maths, KTU, notes, sem3">
+        </div>
+      </div>
+
+      <!-- Image upload -->
+      <div class="card card-pad">
+        <div class="label" style="margin-bottom:10px">Images (up to 5)</div>
+        <div class="img-previews" id="img-previews"></div>
+        <label class="img-upload">
+          <div style="color:var(--green-neon);font-size:1.5rem;margin-bottom:6px">↑</div>
+          <div style="font-size:.875rem;color:var(--ivory3)">Click to upload images</div>
+          <div style="font-size:.75rem;color:var(--ivory4);margin-top:4px">JPG, PNG — max 5MB each</div>
+          <input type="file" accept="image/*" multiple style="display:none" onchange="handleImgUpload(event)">
+        </label>
+      </div>
+
+      <button class="btn btn-primary btn-lg" style="justify-content:center" onclick="submitListing()">
+        + Create Listing
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: DASHBOARD
+════════════════════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="container" style="padding-top:28px;padding-bottom:48px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+      <div>
+        <h1 class="sec-title" style="font-size:1.8rem">Dashboard</h1>
+        <p class="sec-sub" id="dash-welcome"></p>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('create')">+ New Listing</button>
+    </div>
+
+    <!-- Profile card -->
+    <div class="profile-header" style="margin-bottom:20px">
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <div class="profile-avatar" id="dash-avatar">--</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-head);font-size:1.3rem;font-weight:800;color:var(--ivory)" id="dash-name"></div>
+          <div style="color:var(--ivory4);font-size:.82rem;margin-top:3px" id="dash-info"></div>
+          <div style="margin-top:8px" id="dash-stars"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showProfile(currentUser._id)">View Public Profile</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="dash-stat-grid" id="dash-stats"></div>
+
+    <!-- Listings -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h2 style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--ivory)" id="dash-listings-title">My Listings</h2>
+    </div>
+    <div id="dash-listings-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: PROFILE
+════════════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="container" style="padding-top:24px;padding-bottom:48px">
+    <button class="btn btn-ghost btn-sm" onclick="goBack()" style="margin-bottom:20px">← Back</button>
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: MESSAGES
+════════════════════════════════════════════════ -->
+<div class="page" id="page-messages">
+  <div class="container" style="padding-top:24px;padding-bottom:24px">
+    <h1 class="sec-title" style="font-size:1.8rem;margin-bottom:20px">Messages</h1>
+    <div class="msg-layout" id="msg-layout">
+      <div class="msg-list" id="msg-list-panel"></div>
+      <div class="msg-window" id="msg-window">
+        <div class="empty" style="flex:1">
+          <div class="empty-ico">💬</div>
+          <h3>No conversation selected</h3>
+          <p>Select a conversation from the left</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════════════════════════════════════
+const CATEGORIES = [
+  {id:'academic-essentials',label:'Academic',icon:'📚',sub:['Notes','Question Papers','Lab Records','Assignments','Mini Project Kits']},
+  {id:'study-tools',label:'Study Tools',icon:'📐',sub:['Calculators','Geometry Boxes','Drafter Kits','USB Drives']},
+  {id:'tech-items',label:'Tech Items',icon:'💻',sub:['Laptops','Tablets','Phones','Headphones','Chargers']},
+  {id:'services-academic',label:'Academic Services',icon:'🎓',isService:true,sub:['Tutoring','Assignment Help','Record Writing','Mini Project Help']},
+  {id:'services-tech',label:'Tech Services',icon:'⚙️',isService:true,sub:['Resume Building','Portfolio Creation','Coding Help','Website Development']},
+  {id:'services-creative',label:'Creative',icon:'🎨',isService:true,sub:['Poster Design','Video Editing','Photography']},
+  {id:'services-skill',label:'Skill-Based',icon:'🎵',isService:true,sub:['Guitar Classes','Gym Training','Language Tutoring']},
+];
+
+// SEED USERS — real ICET students
+const SEED_USERS = [
+  {id:'u1',name:'Sanam Abdul Salam',email:'sanam.abdulsalam@icet.ac.in',dept:'Cyber Security',sem:'S2',rating:4.8,reviews:6,bio:'Cyber sec enthusiast, CTF player'},
+  {id:'u2',name:'Muhammed Farzin AS',email:'muhammed.farzin@icet.ac.in',dept:'CSE',sem:'S2',rating:4.5,reviews:4,bio:'Full-stack dev | Open source contributor'},
+  {id:'u3',name:'Muhammed Raoof',email:'muhammed.raoof@icet.ac.in',dept:'CSE',sem:'S2',rating:4.9,reviews:11,bio:'Competitive programmer, loves DSA'},
+  {id:'u4',name:'Jannath Shirin',email:'jannath.shirin@icet.ac.in',dept:'CSE',sem:'S2',rating:5.0,reviews:8,bio:'UI/UX designer & frontend dev'},
+  {id:'u5',name:'Hasmi RH',email:'hasmi.rh@icet.ac.in',dept:'CSE',sem:'S2',rating:4.3,reviews:5,bio:'ML enthusiast, Python lover'},
+  {id:'u6',name:'Muhammed Sidheeq AK',email:'muhammed.sidheeq@icet.ac.in',dept:'CSE A',sem:'S2',rating:4.7,reviews:9,bio:'Arduino & IoT projects'},
+  {id:'u7',name:'Amaan Ul Fayis',email:'amaan.fayis@icet.ac.in',dept:'Cyber Security',sem:'S2',rating:4.6,reviews:7,bio:'Network security & ethical hacking'},
+  {id:'u8',name:'Muhammed Safwan',email:'muhammed.safwan@icet.ac.in',dept:'AI',sem:'S4',rating:4.4,reviews:5,bio:'AI/ML researcher, Kaggle competitor'},
+];
+
+// SEED LISTINGS
+const SEED_LISTINGS = [
+  {id:'l1',title:'Engineering Maths Notes – Sem 3 (KTU)',desc:'Handwritten notes covering Calculus, Laplace Transforms, Fourier Series and ODE. Very clear handwriting with solved examples. Previous year questions highlighted.',cat:'academic-essentials',subcat:'Notes',price:80,cond:'like-new',isService:false,seller:'u3',img:'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?w=500&q=75',tags:['maths','KTU','notes','sem3'],views:34,createdAt:Date.now()-86400000*2},
+  {id:'l2',title:'C Programming Lab Record – Complete (15 Programs)',desc:'Fully completed C programming lab record. All 15 programs with algorithms, flowcharts and output. Covers sorting, searching, pointers, structures and file I/O.',cat:'academic-essentials',subcat:'Lab Records',price:120,cond:'good',isService:false,seller:'u4',img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=75',tags:['C programming','lab record','CS'],views:28,createdAt:Date.now()-86400000*3},
+  {id:'l3',title:'KTU Previous Year Question Papers – CS 2019–2024',desc:'Complete set of CS dept previous year question papers 2019–2024. All semesters. Printed and spiral bound. Handwritten solutions to selected questions included.',cat:'academic-essentials',subcat:'Question Papers',price:150,cond:'good',isService:false,seller:'u1',img:'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=75',tags:['question papers','KTU','CS'],views:52,createdAt:Date.now()-86400000*1},
+  {id:'l4',title:'Mini Project Kit – Line Follower Robot',desc:'Complete Arduino-based line follower robot kit. Includes Arduino Uno, L298N motor driver, 2× IR sensors, wheels, chassis, jumper wires. Fully tested and working.',cat:'academic-essentials',subcat:'Mini Project Kits',price:850,cond:'good',isService:false,seller:'u6',img:'https://images.unsplash.com/photo-1555532538-dcdbd01d373d?w=500&q=75',tags:['arduino','robot','mini project','IoT'],views:41,createdAt:Date.now()-86400000*5},
+  {id:'l5',title:'DSA Assignments – Solved (Linked Lists, Trees, Graphs)',desc:'Solved assignments for Data Structures and Algorithms. Includes linked lists, trees, BST, graphs, sorting with full diagrams and complexity analysis.',cat:'academic-essentials',subcat:'Assignments',price:60,cond:'like-new',isService:false,seller:'u2',img:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&q=75',tags:['DSA','assignments','algorithms'],views:19,createdAt:Date.now()-86400000*4},
+  {id:'l6',title:'Casio fx-991ES PLUS Scientific Calculator',desc:'Casio fx-991ES PLUS in excellent condition. Works perfectly — complex numbers, matrix, equation solver, integration. Original box included.',cat:'study-tools',subcat:'Calculators',price:600,cond:'like-new',isService:false,seller:'u5',img:'https://images.unsplash.com/photo-1564939558297-fc396f18e5c7?w=500&q=75',tags:['calculator','Casio','scientific'],views:37,createdAt:Date.now()-86400000*2},
+  {id:'l7',title:'Engineering Drawing Drafter Kit – STAEDTLER',desc:'Complete engineering drawing kit — mini drafter, set squares (30-60, 45), compass, divider, protractor, French curves. STAEDTLER brand. Minor usage marks.',cat:'study-tools',subcat:'Drafter Kits',price:400,cond:'good',isService:false,seller:'u3',img:'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=75',tags:['drafter','engineering drawing','drawing kit'],views:22,createdAt:Date.now()-86400000*6},
+  {id:'l8',title:'SanDisk 64GB USB 3.0 Flash Drive',desc:'SanDisk 64GB USB 3.0, fast transfer speeds. Works perfectly. Selling because I moved to cloud.',cat:'study-tools',subcat:'USB Drives',price:200,cond:'good',isService:false,seller:'u7',img:'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=500&q=75',tags:['USB','pendrive','storage'],views:15,createdAt:Date.now()-86400000*7},
+  {id:'l9',title:'Dell Inspiron 15 Laptop – i5 8th Gen, 8GB RAM, 512GB SSD',desc:'2019 Dell Inspiron 15, excellent condition. Intel Core i5-8250U, 8GB RAM, 512GB SSD, 15.6" FHD. Runs all engineering software smoothly. ~4h battery. Charger included.',cat:'tech-items',subcat:'Laptops',price:25000,cond:'good',isService:false,seller:'u8',img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=75',tags:['laptop','Dell','i5','used'],views:89,createdAt:Date.now()-86400000*1},
+  {id:'l10',title:'boAt Rockerz 450 Wireless Headphones',desc:'boAt Rockerz 450 Bluetooth headphones, 15-hour battery, deep bass. Good condition with minor scratches on headband. Fully functional.',cat:'tech-items',subcat:'Headphones',price:800,cond:'good',isService:false,seller:'u1',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=75',tags:['headphones','boAt','wireless','bluetooth'],views:44,createdAt:Date.now()-86400000*3},
+  {id:'l11',title:'Samsung Galaxy Tab A8 – 64GB, 10.5 inch',desc:'Samsung Galaxy Tab A8 (2022), 64GB, 10.5" display. Perfect for PDF notes and video lectures. Original charger, screen protector and cover included.',cat:'tech-items',subcat:'Tablets',price:12000,cond:'like-new',isService:false,seller:'u2',img:'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=500&q=75',tags:['tablet','Samsung','Android'],views:56,createdAt:Date.now()-86400000*2},
+  {id:'l12',title:'65W GaN Fast Charger (USB-C)',desc:'Universal 65W GaN fast charger with USB-C cable. Compatible with most laptops, phones, tablets. Compact design, great for your college bag.',cat:'tech-items',subcat:'Chargers',price:350,cond:'like-new',isService:false,seller:'u4',img:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=75',tags:['charger','USB-C','fast charger','GaN'],views:18,createdAt:Date.now()-86400000*4},
+  {id:'l13',title:'Realme 9 Pro – 6GB/128GB (Sunrise Blue)',desc:'Realme 9 Pro, 6GB RAM, 128GB, 120Hz display, 33W Dart Charge. Minor scratches on back. Original charger and box included.',cat:'tech-items',subcat:'Phones',price:9000,cond:'fair',isService:false,seller:'u5',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=75',tags:['phone','Realme','Android'],views:61,createdAt:Date.now()-86400000*5},
+  {id:'l14',title:'Python Programming Tutoring – KTU Syllabus',desc:'1-on-1 Python tutoring sessions. Topics: basics, OOP, file handling, NumPy, Pandas, Matplotlib. KTU syllabus + project guidance. ₹200/hr.',cat:'services-academic',subcat:'Tutoring',price:200,isService:true,seller:'u8',img:'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=500&q=75',tags:['Python','tutoring','programming','KTU'],views:67,createdAt:Date.now()-86400000*1},
+  {id:'l15',title:'Lab Record Writing – All Departments',desc:'Professional handwriting for lab records. Any dept (CS, EC, EE, ME, Civil). 15 programs within 3 days. Clear diagrams included. Bulk discounts available.',cat:'services-academic',subcat:'Record Writing',price:300,isService:true,seller:'u4',img:'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500&q=75',tags:['lab record','handwriting','all depts'],views:49,createdAt:Date.now()-86400000*2},
+  {id:'l16',title:'Mini Project Help – Arduino & IoT',desc:'Complete project guidance: topic selection, hardware setup, circuit design, code, report. IoT, embedded systems, automation. ₹500/session.',cat:'services-academic',subcat:'Mini Project Help',price:500,isService:true,seller:'u6',img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=75',tags:['Arduino','IoT','mini project'],views:38,createdAt:Date.now()-86400000*3},
+  {id:'l17',title:'Resume Building & LinkedIn Optimization',desc:'ATS-friendly resume for engineering freshers. LinkedIn profile optimization included. 2-day delivery, unlimited revisions.',cat:'services-tech',subcat:'Resume Building',price:299,isService:true,seller:'u2',img:'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=500&q=75',tags:['resume','LinkedIn','career','fresher'],views:74,createdAt:Date.now()-86400000*1},
+  {id:'l18',title:'Portfolio Website Development – React + Vercel',desc:'Custom portfolio website using React. Responsive, GitHub integration, project showcase, contact form. Deployed free on Vercel. ₹1500 one-time.',cat:'services-tech',subcat:'Website Development',price:1500,isService:true,seller:'u3',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&q=75',tags:['portfolio','website','React','web dev'],views:55,createdAt:Date.now()-86400000*2},
+  {id:'l19',title:'Competitive Coding Help & DSA Prep',desc:'LeetCode, HackerRank, CodeChef guidance. DSA from scratch. C++ and Python. Placement-focused. ₹300/session.',cat:'services-tech',subcat:'Coding Help',price:300,isService:true,seller:'u1',img:'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=500&q=75',tags:['coding','DSA','placement','competitive'],views:43,createdAt:Date.now()-86400000*4},
+  {id:'l20',title:'Cybersecurity Assignment Help & CTF Coaching',desc:'Network security, cryptography, ethical hacking assignments. CTF challenge coaching for beginners. ₹250/hour.',cat:'services-tech',subcat:'Coding Help',price:250,isService:true,seller:'u7',img:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=75',tags:['cybersecurity','CTF','network','hacking'],views:31,createdAt:Date.now()-86400000*5},
+  {id:'l21',title:'Poster & Banner Design – Canva / Photoshop',desc:'Eye-catching posters, event banners, social media posts for college fests and club events. 24-hour delivery. Print-ready + digital. ₹150/design.',cat:'services-creative',subcat:'Poster Design',price:150,isService:true,seller:'u4',img:'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=500&q=75',tags:['poster','design','Canva','Photoshop'],views:36,createdAt:Date.now()-86400000*3},
+  {id:'l22',title:'Video Editing – Reels, Shorts & Presentations',desc:'Professional editing for Reels, YouTube shorts, project presentations and college events. Color grading, transitions, music sync. ₹250/min of final video.',cat:'services-creative',subcat:'Video Editing',price:250,isService:true,seller:'u5',img:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=500&q=75',tags:['video editing','reels','YouTube','creative'],views:29,createdAt:Date.now()-86400000*6},
+  {id:'l23',title:'AI/ML Tutoring & Project Guidance',desc:'Learn machine learning with hands-on projects. Scikit-learn, TensorFlow, Keras. KTU AI syllabus + Kaggle project help. ₹350/session.',cat:'services-academic',subcat:'Tutoring',price:350,isService:true,seller:'u8',img:'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=75',tags:['AI','ML','machine learning','KTU'],views:62,createdAt:Date.now()-86400000*2},
+  {id:'l24',title:'Guitar Classes – Beginner to Intermediate',desc:'Learn guitar from a passionate musician. Western and Indian styles. Chord progressions, scales, strumming. Campus or online. ₹400/month (8 classes).',cat:'services-skill',subcat:'Guitar Classes',price:400,isService:true,seller:'u6',img:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500&q=75',tags:['guitar','music','classes','beginner'],views:27,createdAt:Date.now()-86400000*7},
+  {id:'l25',title:'Gym & Fitness Training – Personalised Plans',desc:'Custom workout plans and personal training. Morning sessions at college gym. Weight loss, muscle gain, general fitness. Diet guidance included.',cat:'services-skill',subcat:'Gym Training',price:500,isService:true,seller:'u3',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=75',tags:['gym','fitness','personal training'],views:33,createdAt:Date.now()-86400000*4},
+];
+
+// ══════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════
+let currentUser = null;
+let listings    = [...SEED_LISTINGS];
+let users       = [...SEED_USERS];
+let messages    = [];   // {id,from,to,listingId,text,ts}
+let ratings     = [];   // {id,rater,seller,listingId,score,comment,ts}
+let prevPage    = 'home';
+let currentDetailId = null;
+let currentProfileId = null;
+let selectedRating = 0;
+let selectedContactListingId = null;
+let createImgDataUrls = [];
+let createSelectedType = 'product';
+let createSelectedCat  = '';
+let mktSelectedCat     = 'all';
+let homeCatFilter      = 'all';
+
+// Persist state in localStorage
+function saveState(){
+  localStorage.setItem('ck_listings', JSON.stringify(listings));
+  localStorage.setItem('ck_users',    JSON.stringify(users));
+  localStorage.setItem('ck_messages', JSON.stringify(messages));
+  localStorage.setItem('ck_ratings',  JSON.stringify(ratings));
+  if(currentUser) localStorage.setItem('ck_session', JSON.stringify(currentUser));
+}
+function loadState(){
+  try{
+    const l=localStorage.getItem('ck_listings'); if(l) listings=JSON.parse(l);
+    const u=localStorage.getItem('ck_users');    if(u) users=JSON.parse(u);
+    const m=localStorage.getItem('ck_messages'); if(m) messages=JSON.parse(m);
+    const r=localStorage.getItem('ck_ratings');  if(r) ratings=JSON.parse(r);
+    const s=localStorage.getItem('ck_session');  if(s){currentUser=JSON.parse(s);updateNavForUser();}
+  }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════════
+function getInitials(name){return(name||'?').split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()}
+function fmtPrice(p){return p===0?'Free':'₹'+Number(p).toLocaleString('en-IN')}
+function timeAgo(ts){
+  const d=Date.now()-ts,m=Math.floor(d/60000);
+  if(m<1) return 'just now';
+  if(m<60) return m+'m ago';
+  const h=Math.floor(m/60);
+  if(h<24) return h+'h ago';
+  const dy=Math.floor(h/24);
+  if(dy<30) return dy+'d ago';
+  return new Date(ts).toLocaleDateString('en-IN');
+}
+function getCat(id){return CATEGORIES.find(c=>c.id===id)||{icon:'📦',label:'Other',sub:[]}}
+function getUser(id){return users.find(u=>u.id===id)||{name:'Unknown',dept:'',sem:'',rating:0,reviews:0}}
+function uid(){return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2)}
+function condClass(c){return 'cond cond-'+(c||'good')}
+function condLabel(c){return({new:'New','like-new':'Like New',good:'Good',fair:'Fair',poor:'Poor'})[c]||''}
+function starsHtml(r,size=13){
+  const full=Math.round(r||0);
+  return Array.from({length:5},(_,i)=>`<span class="star${i<full?'':' empty'}" style="font-size:${size}px">★</span>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════════════════
+function toast(msg,type='success'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast toast-${type}`;
+  t.innerHTML=`<span>${type==='success'?'✓':'✕'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(20px)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300)},3200);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  if(id==='marketplace') renderMarketplace();
+  if(id==='dashboard')   renderDashboard();
+  if(id==='messages')    renderMessages();
+  if(id==='home')        renderHome();
+  if(!['detail','profile'].includes(id)) prevPage=id;
+}
+function setActiveLink(el){
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  el.classList.add('active');
+}
+function goBack(){showPage(prevPage);}
+
+// ══════════════════════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════════════════════
+function openAuth(tab){
+  switchTab(tab);
+  document.getElementById('auth-modal').classList.add('open');
+}
+function switchTab(tab){
+  document.getElementById('login-form').style.display=tab==='login'?'block':'none';
+  document.getElementById('register-form').style.display=tab==='register'?'block':'none';
+  document.getElementById('tab-login').className='auth-tab'+(tab==='login'?' active':'');
+  document.getElementById('tab-register').className='auth-tab'+(tab==='register'?' active':'');
+  document.getElementById('auth-title').textContent=tab==='login'?'Welcome Back':'Join CampusKart';
+  document.getElementById('auth-sub').textContent=tab==='login'?'Sign in with your ICET email':'Create your ICET student account';
+}
+function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const password=document.getElementById('login-password').value.trim();
+  if(!email||!password){toast('Enter email and password','error');return;}
+  if(!email.endsWith('@icet.ac.in')){toast('Only @icet.ac.in emails are allowed','error');return;}
+  if(password.length<1){toast('Enter a password','error');return;}
+  // Check if known user, otherwise create guest
+  let user=users.find(u=>u.email===email);
+  if(!user){
+    // Create new account automatically for any valid @icet.ac.in email
+    user={id:uid(),name:email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase()),email,dept:'General',sem:'S1',rating:0,reviews:0,bio:''};
+    users.push(user);
+  }
+  currentUser=user;
+  closeModal('auth-modal');
+  updateNavForUser();
+  saveState();
+  toast('Welcome back, '+user.name.split(' ')[0]+'! 👋');
+  showPage('marketplace');
+  setActiveLink(document.querySelector('.nav-link:nth-child(2)'));
+}
+function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const password=document.getElementById('reg-password').value.trim();
+  const dept=document.getElementById('reg-dept').value;
+  const sem=document.getElementById('reg-sem').value;
+  if(!name||!email||!password){toast('Fill all required fields','error');return;}
+  if(!email.endsWith('@icet.ac.in')){toast('Only @icet.ac.in emails allowed','error');return;}
+  if(password.length<6){toast('Password must be at least 6 characters','error');return;}
+  if(users.find(u=>u.email===email)){toast('Email already registered — try signing in','error');return;}
+  const user={id:uid(),name,email,dept:dept||'General',sem:sem||'S1',rating:0,reviews:0,bio:''};
+  users.push(user);
+  currentUser=user;
+  closeModal('auth-modal');
+  updateNavForUser();
+  saveState();
+  toast('Account created! Welcome to CampusKart 🚀');
+  showPage('marketplace');
+  setActiveLink(document.querySelector('.nav-link:nth-child(2)'));
+}
+function logout(){
+  currentUser=null;
+  localStorage.removeItem('ck_session');
+  updateNavForUser();
+  toast('Logged out successfully');
+  showPage('home');
+  setActiveLink(document.querySelector('.nav-link:nth-child(1)'));
+}
+function updateNavForUser(){
+  const authBtns=document.getElementById('nav-auth-btns');
+  const userWrap=document.getElementById('nav-user-wrap');
+  const createBtn=document.getElementById('nav-create-btn');
+  if(currentUser){
+    authBtns.style.display='none';
+    userWrap.style.display='flex';
+    createBtn.style.display='block';
+    document.getElementById('nav-avatar-initials').textContent=getInitials(currentUser.name);
+    document.getElementById('nav-user-name').textContent=currentUser.name.split(' ')[0];
+    // Add messages link if not present
+    if(!document.getElementById('nav-msg-btn')){
+      const btn=document.createElement('button');
+      btn.id='nav-msg-btn';
+      btn.className='nav-link';
+      btn.textContent='Messages';
+      btn.onclick=()=>{showPage('messages');setActiveLink(btn)};
+      document.getElementById('nav-links').appendChild(btn);
+    }
+  } else {
+    authBtns.style.display='flex';
+    userWrap.style.display='none';
+    createBtn.style.display='none';
+    const msgBtn=document.getElementById('nav-msg-btn');
+    if(msgBtn) msgBtn.remove();
+  }
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)closeModal(this.id)}));
+
+// ══════════════════════════════════════════════════════════════════
+// LISTING CARD RENDERER
+// ══════════════════════════════════════════════════════════════════
+function renderCard(l){
+  const cat=getCat(l.cat);
+  const seller=getUser(l.seller);
+  const img=l.img?`<img src="${l.img}" alt="${l.title}" loading="lazy" onerror="this.style.display='none'">`
+    :`<div class="listing-card-img-placeholder">${cat.icon}</div>`;
+  const condBadge=l.isService?`<span class="badge badge-y">⚡ Service</span>`
+    :`<span class="${condClass(l.cond)}">${condLabel(l.cond)}</span>`;
+  return `
+  <div class="listing-card fade-up" onclick="openDetail('${l.id}')">
+    <div class="listing-card-img">
+      ${img}
+      <div style="position:absolute;top:8px;left:8px">${condBadge}</div>
+      <div style="position:absolute;top:8px;right:8px;background:rgba(6,13,7,.8);border-radius:999px;padding:2px 8px;font-size:.68rem;color:var(--ivory4);font-family:var(--font-mono)">👁 ${l.views||0}</div>
+    </div>
+    <div class="listing-card-body">
+      <div class="listing-card-cat">${cat.icon} ${cat.label}${l.subcat?` › ${l.subcat}`:''}</div>
+      <div class="listing-card-title">${l.title}</div>
+      <div class="listing-card-footer">
+        <span class="price">${fmtPrice(l.price)}${l.isService?'<span style="color:var(--ivory4);font-size:.7rem;font-weight:400">/session</span>':''}</span>
+        <div class="listing-card-seller">
+          <div class="seller-mini-avatar">${getInitials(seller.name)}</div>
+          ${seller.name.split(' ')[0]}
+          ${seller.rating>0?`<span style="color:var(--yellow);margin-left:4px">★${seller.rating.toFixed(1)}</span>`:''}
+        </div>
+      </div>
+      <div style="font-size:.68rem;color:var(--ivory4)">${timeAgo(l.createdAt)}</div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// HOME PAGE
+// ══════════════════════════════════════════════════════════════════
+function renderHome(){
+  // Category pills
+  const pillsEl=document.getElementById('home-cat-pills');
+  pillsEl.innerHTML=`<button class="cat-pill ${homeCatFilter==='all'?'active':''}" onclick="homeSetCat('all')">🛒 All</button>`
+    +CATEGORIES.map(c=>`<button class="cat-pill ${homeCatFilter===c.id?'active':''}" onclick="homeSetCat('${c.id}')">${c.icon} ${c.label}</button>`).join('');
+
+  let filtered=listings.filter(l=>l.status!=='closed');
+  if(homeCatFilter!=='all') filtered=filtered.filter(l=>l.cat===homeCatFilter);
+  filtered.sort((a,b)=>b.createdAt-a.createdAt);
+  const el=document.getElementById('home-listings');
+  if(filtered.length===0){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ico">📦</div><h3>No listings</h3></div>`;return;}
+  el.innerHTML=filtered.slice(0,8).map(renderCard).join('');
+}
+function homeSetCat(id){homeCatFilter=id;renderHome();}
+function doHeroSearch(){
+  const q=document.getElementById('hero-search').value.trim();
+  if(q){document.getElementById('mkt-search').value=q;}
+  showPage('marketplace');
+  setActiveLink(document.querySelector('.nav-link:nth-child(2)'));
+}
+
+// ══════════════════════════════════════════════════════════════════
+// MARKETPLACE
+// ══════════════════════════════════════════════════════════════════
+function renderMarketplace(){
+  // Pills
+  const pillsEl=document.getElementById('mkt-cat-pills');
+  pillsEl.innerHTML=`<button class="cat-pill ${mktSelectedCat==='all'?'active':''}" onclick="mktSetCat('all')">🛒 All</button>`
+    +CATEGORIES.map(c=>`<button class="cat-pill ${mktSelectedCat===c.id?'active':''}" onclick="mktSetCat('${c.id}')">${c.icon} ${c.label}</button>`).join('');
+
+  const search=(document.getElementById('mkt-search')||{value:''}).value.toLowerCase();
+  const sort=(document.getElementById('mkt-sort')||{value:'newest'}).value;
+  const type=(document.getElementById('mkt-type')||{value:'all'}).value;
+
+  let filtered=listings.filter(l=>l.status!=='closed');
+  if(mktSelectedCat!=='all') filtered=filtered.filter(l=>l.cat===mktSelectedCat);
+  if(type==='product') filtered=filtered.filter(l=>!l.isService);
+  if(type==='service') filtered=filtered.filter(l=>l.isService);
+  if(search) filtered=filtered.filter(l=>
+    l.title.toLowerCase().includes(search)||
+    l.desc.toLowerCase().includes(search)||
+    (l.tags||[]).some(t=>t.toLowerCase().includes(search))
+  );
+  if(sort==='newest') filtered.sort((a,b)=>b.createdAt-a.createdAt);
+  else if(sort==='oldest') filtered.sort((a,b)=>a.createdAt-b.createdAt);
+  else if(sort==='price-asc') filtered.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') filtered.sort((a,b)=>b.price-a.price);
+
+  document.getElementById('mkt-count').textContent=`${filtered.length} listing${filtered.length!==1?'s':''} found`;
+  const el=document.getElementById('mkt-listings');
+  if(filtered.length===0){
+    el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ico">🔍</div><h3>No listings found</h3><p>Try adjusting your search or filters</p></div>`;
+    return;
+  }
+  el.innerHTML=filtered.map(renderCard).join('');
+}
+function mktSetCat(id){mktSelectedCat=id;renderMarketplace();}
+
+// ══════════════════════════════════════════════════════════════════
+// LISTING DETAIL
+// ══════════════════════════════════════════════════════════════════
+function openDetail(id){
+  prevPage=document.querySelector('.page.active')?.id?.replace('page-','')||'marketplace';
+  const l=listings.find(x=>x.id===id);
+  if(!l) return;
+  l.views=(l.views||0)+1;
+  currentDetailId=id;
+  saveState();
+  const cat=getCat(l.cat);
+  const seller=getUser(l.seller);
+  const sellerRatings=ratings.filter(r=>r.seller===l.seller);
+  const isOwner=currentUser&&currentUser.id===l.seller;
+  const canContact=currentUser&&!isOwner;
+
+  const imgHtml=l.img
+    ?`<img src="${l.img}" alt="${l.title}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem\\'>${cat.icon}</div>'">`
+    :`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem">${cat.icon}</div>`;
+
+  document.getElementById('detail-content').innerHTML=`
+    <!-- LEFT: Image -->
+    <div>
+      <div class="detail-img">${imgHtml}</div>
+      ${(l.images||[]).length>1?`<div style="display:flex;gap:8px;margin-top:10px">${(l.images||[]).map((im,i)=>`<div onclick="swapImg('${id}',${i})" style="width:60px;height:60px;border-radius:8px;overflow:hidden;border:2px solid var(--border2);cursor:pointer"><img src="${im}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}</div>`:''}
+
+      <!-- Seller card -->
+      <div class="card card-pad" style="margin-top:16px">
+        <div class="label" style="margin-bottom:12px">Seller Info</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="profile-avatar" style="width:48px;height:48px;font-size:1rem" onclick="showProfile('${seller.id}')" role="button" title="View profile">${getInitials(seller.name)}</div>
+          <div style="flex:1">
+            <div style="font-weight:600;color:var(--ivory);cursor:pointer" onclick="showProfile('${seller.id}')">${seller.name}</div>
+            <div style="font-size:.78rem;color:var(--ivory4)">${seller.dept} · ${seller.sem}</div>
+            ${seller.rating>0?`<div style="display:flex;align-items:center;gap:6px;margin-top:4px">${starsHtml(seller.rating,12)}<span style="font-size:.78rem;color:var(--yellow)">${seller.rating.toFixed(1)} (${seller.reviews})</span></div>`:''}
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="showProfile('${seller.id}')">Profile</button>
+        </div>
+        ${sellerRatings.length>0?`
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border1)">
+          <div class="label" style="margin-bottom:10px">Reviews (${sellerRatings.length})</div>
+          ${sellerRatings.slice(0,3).map(r=>{const rater=getUser(r.rater);return`
+            <div style="display:flex;gap:8px;margin-bottom:10px">
+              <div class="seller-mini-avatar" style="width:28px;height:28px;font-size:.6rem">${getInitials(rater.name)}</div>
+              <div><div style="display:flex;align-items:center;gap:6px">${starsHtml(r.score,11)}<span style="font-size:.75rem;font-weight:600;color:var(--ivory2)">${rater.name}</span></div>${r.comment?`<div style="font-size:.78rem;color:var(--ivory4);margin-top:2px">${r.comment}</div>`:''}</div>
+            </div>`;}).join('')}
+        </div>`:''}
+      </div>
+    </div>
+
+    <!-- RIGHT: Details -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <!-- Badges -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge badge-g">${cat.icon} ${cat.label}</span>
+        ${l.isService?'<span class="badge badge-y">⚡ Service</span>':''}
+        ${!l.isService&&l.cond?`<span class="${condClass(l.cond)}">${condLabel(l.cond)}</span>`:''}
+        ${l.subcat?`<span class="badge badge-i">${l.subcat}</span>`:''}
+      </div>
+
+      <h1 style="font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--ivory);line-height:1.2">${l.title}</h1>
+
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span class="price price-lg">${fmtPrice(l.price)}</span>
+        ${l.isService?'<span style="color:var(--ivory4);font-size:.875rem">/session</span>':''}
+      </div>
+
+      <p style="color:var(--ivory3);line-height:1.75;font-size:.9rem">${l.desc}</p>
+
+      <!-- Meta -->
+      <div style="padding:14px;background:var(--bg3);border-radius:var(--r);border:1px solid var(--border2);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;font-size:.82rem;color:var(--ivory4)"><span style="color:var(--green-neon)">📁</span> Category: <span style="color:var(--ivory2)">${cat.label}${l.subcat?' › '+l.subcat:''}</span></div>
+        <div style="display:flex;gap:8px;font-size:.82rem;color:var(--ivory4)"><span style="color:var(--green-neon)">👁</span> Views: <span style="color:var(--ivory2)">${l.views}</span></div>
+        <div style="display:flex;gap:8px;font-size:.82rem;color:var(--ivory4)"><span style="color:var(--green-neon)">🕐</span> Listed: <span style="color:var(--ivory2)">${timeAgo(l.createdAt)}</span></div>
+      </div>
+
+      <!-- Tags -->
+      ${(l.tags||[]).length>0?`<div style="display:flex;gap:6px;flex-wrap:wrap">${(l.tags||[]).map(t=>`<span style="padding:3px 10px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;font-size:.72rem;color:var(--ivory4)">#${t}</span>`).join('')}</div>`:''}
+
+      <!-- Actions -->
+      ${isOwner?`
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="editListingPrompt('${l.id}')">✎ Edit</button>
+          <button class="btn btn-danger" onclick="deleteListing('${l.id}')">🗑 Delete</button>
+        </div>
+      `:canContact?`
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" style="flex:1;justify-content:center" onclick="openContactModal('${l.id}')">💬 Contact Seller</button>
+          <button class="btn btn-ghost" onclick="openRateModal('${l.id}')">★ Rate Seller</button>
+        </div>
+      `:`
+        <button class="btn btn-outline btn-lg" style="width:100%;justify-content:center" onclick="openAuth('login')">Sign in to Contact</button>
+      `}
+    </div>
+  `;
+  showPage('detail');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DELETE / EDIT LISTING
+// ══════════════════════════════════════════════════════════════════
+function deleteListing(id){
+  if(!confirm('Delete this listing?')) return;
+  listings=listings.map(l=>l.id===id?{...l,status:'closed'}:l);
+  saveState();
+  toast('Listing deleted');
+  showPage('dashboard');
+}
+function editListingPrompt(id){
+  const l=listings.find(x=>x.id===id);
+  if(!l) return;
+  const newPrice=prompt('New price (₹):',l.price);
+  if(newPrice===null) return;
+  listings=listings.map(x=>x.id===id?{...x,price:Number(newPrice)}:x);
+  saveState();
+  toast('Price updated!');
+  openDetail(id);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// CONTACT MODAL
+// ══════════════════════════════════════════════════════════════════
+function openContactModal(listingId){
+  const l=listings.find(x=>x.id===listingId);
+  selectedContactListingId=listingId;
+  document.getElementById('contact-modal-sub').textContent=`About: "${l?.title||'this listing'}"`;
+  document.getElementById('contact-message').value=`Hi! I'm interested in "${l?.title}". Is it still available?`;
+  document.getElementById('contact-modal').classList.add('open');
+}
+function sendContactMessage(){
+  const text=document.getElementById('contact-message').value.trim();
+  if(!text||!currentUser||!selectedContactListingId){toast('Nothing to send','error');return;}
+  const l=listings.find(x=>x.id===selectedContactListingId);
+  if(!l){closeModal('contact-modal');return;}
+  messages.push({id:uid(),from:currentUser.id,to:l.seller,listingId:selectedContactListingId,text,ts:Date.now()});
+  saveState();
+  closeModal('contact-modal');
+  toast('Message sent to '+getUser(l.seller).name.split(' ')[0]+' ✓');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// RATING MODAL
+// ══════════════════════════════════════════════════════════════════
+let ratingTargetListing=null;
+function openRateModal(listingId){
+  ratingTargetListing=listingId;
+  selectedRating=0;
+  updateRateStars();
+  document.getElementById('rate-comment').value='';
+  document.getElementById('rate-modal').classList.add('open');
+}
+function setRating(n){selectedRating=n;updateRateStars();}
+function updateRateStars(){
+  document.querySelectorAll('#rate-stars span').forEach((s,i)=>{
+    s.style.color=i<selectedRating?'var(--yellow)':'var(--ivory4)';
+  });
+}
+function submitRating(){
+  if(!selectedRating){toast('Please select a star rating','error');return;}
+  if(!currentUser){toast('Sign in to rate','error');return;}
+  const l=listings.find(x=>x.id===ratingTargetListing);
+  if(!l){closeModal('rate-modal');return;}
+  if(ratings.find(r=>r.rater===currentUser.id&&r.listingId===ratingTargetListing)){
+    toast('You already rated this listing','error');closeModal('rate-modal');return;
+  }
+  const comment=document.getElementById('rate-comment').value.trim();
+  ratings.push({id:uid(),rater:currentUser.id,seller:l.seller,listingId:ratingTargetListing,score:selectedRating,comment,ts:Date.now()});
+  // Update seller avg
+  const sellerRatings=ratings.filter(r=>r.seller===l.seller);
+  const avg=sellerRatings.reduce((a,r)=>a+r.score,0)/sellerRatings.length;
+  users=users.map(u=>u.id===l.seller?{...u,rating:parseFloat(avg.toFixed(1)),reviews:sellerRatings.length}:u);
+  saveState();
+  closeModal('rate-modal');
+  toast('Rating submitted! ⭐');
+  openDetail(ratingTargetListing); // Refresh
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PROFILE
+// ══════════════════════════════════════════════════════════════════
+function showProfile(userId){
+  prevPage=document.querySelector('.page.active')?.id?.replace('page-','')||'marketplace';
+  currentProfileId=userId;
+  const u=getUser(userId);
+  const userListings=listings.filter(l=>l.seller===userId&&l.status!=='closed');
+  const userRatings=ratings.filter(r=>r.seller===userId);
+  document.getElementById('profile-content').innerHTML=`
+    <div class="profile-header">
+      <div style="display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
+        <div class="profile-avatar">${getInitials(u.name)}</div>
+        <div style="flex:1">
+          <h1 style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--ivory);margin-bottom:4px">${u.name}</h1>
+          ${u.bio?`<p style="color:var(--ivory3);margin-bottom:10px;font-size:.9rem">${u.bio}</p>`:''}
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <span style="color:var(--ivory4);font-size:.82rem">📚 ${u.dept}</span>
+            <span style="color:var(--ivory4);font-size:.82rem">🗓 ${u.sem}</span>
+            <span style="color:var(--ivory4);font-size:.82rem">📧 ${u.email}</span>
+          </div>
+          ${u.rating>0?`<div style="display:flex;align-items:center;gap:8px;margin-top:10px">${starsHtml(u.rating,16)}<span style="font-family:var(--font-mono);color:var(--yellow);font-weight:700">${u.rating.toFixed(1)}</span><span style="color:var(--ivory4);font-size:.8rem">(${u.reviews} reviews)</span></div>`:''}
+        </div>
+        <div style="display:flex;gap:20px;flex-shrink:0">
+          <div style="text-align:center"><div style="font-family:var(--font-mono);font-size:1.5rem;color:var(--green-neon)">${userListings.length}</div><div style="font-size:.72rem;color:var(--ivory4)">Listings</div></div>
+          <div style="text-align:center"><div style="font-family:var(--font-mono);font-size:1.5rem;color:var(--yellow)">${userRatings.length}</div><div style="font-size:.72rem;color:var(--ivory4)">Reviews</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:16px;color:var(--ivory)">Active Listings (${userListings.length})</h2>
+    ${userListings.length===0
+      ?`<div class="empty"><div class="empty-ico">📦</div><h3>No listings yet</h3></div>`
+      :`<div class="grid-auto">${userListings.map(renderCard).join('')}</div>`}
+
+    ${userRatings.length>0?`
+    <h2 style="font-family:var(--font-head);font-size:1.2rem;margin:28px 0 16px;color:var(--ivory)">Reviews (${userRatings.length})</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${userRatings.map(r=>{const rater=getUser(r.rater);return`
+        <div class="card card-pad" style="display:flex;gap:10px">
+          <div class="seller-mini-avatar" style="width:34px;height:34px;font-size:.7rem;flex-shrink:0">${getInitials(rater.name)}</div>
+          <div><div style="display:flex;align-items:center;gap:8px">${starsHtml(r.score,12)}<span style="font-weight:600;font-size:.85rem;color:var(--ivory2)">${rater.name}</span><span style="font-size:.72rem;color:var(--ivory4)">${timeAgo(r.ts)}</span></div>${r.comment?`<p style="font-size:.8rem;color:var(--ivory4);margin-top:4px">${r.comment}</p>`:''}</div>
+        </div>`}).join('')}
+    </div>`:''}
+  `;
+  showPage('profile');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════
+function renderDashboard(){
+  if(!currentUser){showPage('home');openAuth('login');return;}
+  document.getElementById('dash-welcome').textContent='Welcome back, '+currentUser.name.split(' ')[0]+'!';
+  document.getElementById('dash-avatar').textContent=getInitials(currentUser.name);
+  document.getElementById('dash-name').textContent=currentUser.name;
+  document.getElementById('dash-info').textContent=currentUser.email+' · '+currentUser.dept+' · '+currentUser.sem;
+  document.getElementById('dash-stars').innerHTML=currentUser.rating>0
+    ?`<div style="display:flex;align-items:center;gap:6px">${starsHtml(currentUser.rating,14)}<span style="font-family:var(--font-mono);color:var(--yellow)">${currentUser.rating.toFixed(1)}</span><span style="color:var(--ivory4);font-size:.78rem">(${currentUser.reviews} reviews)</span></div>`:'';
+
+  const myListings=listings.filter(l=>l.seller===currentUser.id&&l.status!=='closed');
+  const totalViews=myListings.reduce((a,l)=>a+(l.views||0),0);
+  document.getElementById('dash-stats').innerHTML=[
+    {label:'Active Listings',val:myListings.length,col:'var(--green-neon)'},
+    {label:'Total Views',val:totalViews,col:'var(--green-light)'},
+    {label:'Avg Rating',val:currentUser.rating>0?currentUser.rating.toFixed(1):'—',col:'var(--yellow)'},
+    {label:'Reviews',val:currentUser.reviews||0,col:'var(--ivory2)'},
+  ].map(s=>`<div class="dash-stat"><div class="dash-stat-val" style="color:${s.col}">${s.val}</div><div class="dash-stat-lbl">${s.label}</div></div>`).join('');
+
+  document.getElementById('dash-listings-title').textContent=`My Listings (${myListings.length})`;
+  if(myListings.length===0){
+    document.getElementById('dash-listings-list').innerHTML=`<div class="empty card"><div class="empty-ico">📦</div><h3>No listings yet</h3><p>Create your first listing to get started</p><button class="btn btn-primary" style="margin-top:8px" onclick="showPage('create')">+ Create Listing</button></div>`;
+    return;
+  }
+  document.getElementById('dash-listings-list').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">`+myListings.map(l=>{
+    const cat=getCat(l.cat);
+    return`<div class="listing-row">
+      <div class="listing-row-thumb">${l.img?`<img src="${l.img}" alt="" onerror="this.style.display='none'">`:cat.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;color:var(--ivory);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.title}</div>
+        <div style="font-size:.75rem;color:var(--ivory4);margin-top:2px">${cat.label} · ${timeAgo(l.createdAt)}</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+          <span class="price">${fmtPrice(l.price)}</span>
+          <span style="font-size:.72rem;color:var(--ivory4)">👁 ${l.views||0}</span>
+          <span class="badge badge-g" style="font-size:.62rem">${l.status||'active'}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-ghost btn-sm" onclick="openDetail('${l.id}')">View</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteListing('${l.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════
+// MESSAGES
+// ══════════════════════════════════════════════════════════════════
+let activeChatWith=null;
+function renderMessages(){
+  if(!currentUser){showPage('home');openAuth('login');return;}
+  // Build conversation list
+  const convMap={};
+  messages.forEach(m=>{
+    if(m.from!==currentUser.id&&m.to!==currentUser.id) return;
+    const otherId=m.from===currentUser.id?m.to:m.from;
+    if(!convMap[otherId]||m.ts>convMap[otherId].ts) convMap[otherId]={...m,otherId};
+  });
+  const convs=Object.values(convMap).sort((a,b)=>b.ts-a.ts);
+
+  const listEl=document.getElementById('msg-list-panel');
+  listEl.innerHTML='<div style="padding:12px 14px;border-bottom:1px solid var(--border1);font-family:var(--font-mono);font-size:.7rem;color:var(--ivory4);letter-spacing:.1em">CONVERSATIONS</div>';
+  if(convs.length===0){
+    listEl.innerHTML+=`<div style="padding:20px;text-align:center;color:var(--ivory4);font-size:.85rem">No conversations yet</div>`;
+  } else {
+    convs.forEach(c=>{
+      const other=getUser(c.otherId);
+      const div=document.createElement('div');
+      div.className='msg-list-item'+(activeChatWith===c.otherId?' active':'');
+      div.onclick=()=>{activeChatWith=c.otherId;renderMessages();};
+      div.innerHTML=`
+        <div class="seller-mini-avatar" style="width:36px;height:36px;font-size:.7rem;flex-shrink:0">${getInitials(other.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:600;color:var(--ivory);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${other.name}</div>
+          <div style="font-size:.72rem;color:var(--ivory4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.text}</div>
+        </div>`;
+      listEl.appendChild(div);
+    });
+  }
+
+  // Chat window
+  const winEl=document.getElementById('msg-window');
+  if(!activeChatWith){
+    winEl.innerHTML=`<div class="empty" style="flex:1"><div class="empty-ico">💬</div><h3>Select a conversation</h3></div>`;
+    return;
+  }
+  const other=getUser(activeChatWith);
+  const thread=messages.filter(m=>(m.from===currentUser.id&&m.to===activeChatWith)||(m.from===activeChatWith&&m.to===currentUser.id)).sort((a,b)=>a.ts-b.ts);
+  winEl.innerHTML=`
+    <div class="msg-header">
+      <div class="seller-mini-avatar" style="width:34px;height:34px;font-size:.7rem">${getInitials(other.name)}</div>
+      <div><div style="font-weight:600;color:var(--ivory);font-size:.9rem">${other.name}</div><div style="font-size:.75rem;color:var(--ivory4)">${other.dept} · ${other.sem}</div></div>
+    </div>
+    <div class="msg-body" id="msg-body">
+      ${thread.length===0?'<div style="text-align:center;color:var(--ivory4);font-size:.85rem;padding:20px">Start the conversation!</div>':''}
+      ${thread.map(m=>`<div><div class="msg-bubble ${m.from===currentUser.id?'me':'them'}">${m.text}<div style="font-size:.62rem;margin-top:3px;opacity:.6">${timeAgo(m.ts)}</div></div></div>`).join('')}
+    </div>
+    <div class="msg-input-row">
+      <input class="input" id="msg-input" placeholder="Type a message…" style="flex:1" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="btn btn-primary" onclick="sendMsg()">Send</button>
+    </div>`;
+  const body=document.getElementById('msg-body');
+  if(body) body.scrollTop=body.scrollHeight;
+}
+function sendMsg(){
+  const input=document.getElementById('msg-input');
+  if(!input||!input.value.trim()||!activeChatWith) return;
+  messages.push({id:uid(),from:currentUser.id,to:activeChatWith,text:input.value.trim(),ts:Date.now()});
+  saveState();
+  renderMessages();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// CREATE LISTING
+// ══════════════════════════════════════════════════════════════════
+function selectType(t){
+  createSelectedType=t;
+  createSelectedCat='';
+  document.getElementById('type-product').className='type-btn'+(t==='product'?' active':'');
+  document.getElementById('type-service').className='type-btn'+(t==='service'?' active':'');
+  document.getElementById('cond-wrap').style.display=t==='product'?'block':'none';
+  renderCreateCats();
+}
+function renderCreateCats(){
+  const cats=CATEGORIES.filter(c=>createSelectedType==='service'?c.isService:!c.isService);
+  document.getElementById('create-cats').innerHTML=cats.map(c=>
+    `<button class="cat-btn${createSelectedCat===c.id?' active':''}" onclick="selectCreateCat('${c.id}')">${c.icon} ${c.label}</button>`
+  ).join('');
+}
+function selectCreateCat(id){
+  createSelectedCat=id;
+  renderCreateCats();
+  const cat=getCat(id);
+  const sub=document.getElementById('create-subcat');
+  sub.innerHTML='<option value="">Select subcategory (optional)</option>'+(cat.sub||[]).map(s=>`<option>${s}</option>`).join('');
+}
+function handleImgUpload(e){
+  const files=Array.from(e.target.files).slice(0,5-createImgDataUrls.length);
+  files.forEach(f=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      createImgDataUrls.push(ev.target.result);
+      renderImgPreviews();
+    };
+    reader.readAsDataURL(f);
+  });
+}
+function renderImgPreviews(){
+  document.getElementById('img-previews').innerHTML=createImgDataUrls.map((src,i)=>
+    `<div class="img-prev-item"><img src="${src}"><button class="img-prev-remove" onclick="removeImg(${i})">✕</button></div>`
+  ).join('');
+}
+function removeImg(i){createImgDataUrls.splice(i,1);renderImgPreviews();}
+function submitListing(){
+  if(!currentUser){toast('Sign in to create a listing','error');openAuth('login');return;}
+  const title=document.getElementById('c-title').value.trim();
+  const desc=document.getElementById('c-desc').value.trim();
+  const price=document.getElementById('c-price').value;
+  if(!title||!desc||!createSelectedCat){toast('Fill all required fields (title, description, category)','error');return;}
+  if(price===''||isNaN(price)){toast('Enter a valid price','error');return;}
+  const cond=createSelectedType==='product'?document.getElementById('c-cond').value:'na';
+  const tags=document.getElementById('c-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const newListing={
+    id:uid(),title,desc,cat:createSelectedCat,
+    subcat:document.getElementById('create-subcat').value||'',
+    price:Number(price),cond,isService:createSelectedType==='service',
+    seller:currentUser.id,
+    img:createImgDataUrls[0]||'',
+    images:createImgDataUrls,tags,views:0,createdAt:Date.now(),status:'active',
+  };
+  listings.unshift(newListing);
+  saveState();
+  // Reset form
+  document.getElementById('c-title').value='';
+  document.getElementById('c-desc').value='';
+  document.getElementById('c-price').value='';
+  document.getElementById('c-tags').value='';
+  createImgDataUrls=[];createSelectedCat='';
+  renderImgPreviews();renderCreateCats();
+  toast('Listing created! 🎉');
+  openDetail(newListing.id);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════
+loadState();
+renderHome();
+renderCreateCats();
+
+// Ensure seed listings are always present
+const seedIds=SEED_LISTINGS.map(l=>l.id);
+const existing=listings.map(l=>l.id);
+const missing=SEED_LISTINGS.filter(l=>!existing.includes(l.id));
+if(missing.length>0){listings=[...missing,...listings];saveState();}
+
+// Features grid fix
+document.querySelectorAll('.grid4').forEach(g=>{
+  g.innerHTML=`
+  <div class="card card-pad fade-up"><div style="font-size:1.8rem;margin-bottom:10px">🔒</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ivory);margin-bottom:6px">College Verified</div><div style="font-size:.82rem;color:var(--ivory4);line-height:1.6">Only @icet.ac.in emails. Real verified peers.</div></div>
+  <div class="card card-pad fade-up" style="animation-delay:.06s"><div style="font-size:1.8rem;margin-bottom:10px">⚡</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ivory);margin-bottom:6px">Instant Connect</div><div style="font-size:.82rem;color:var(--ivory4);line-height:1.6">Message sellers directly, get replies fast.</div></div>
+  <div class="card card-pad fade-up" style="animation-delay:.12s"><div style="font-size:1.8rem;margin-bottom:10px">⭐</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ivory);margin-bottom:6px">Trusted Reviews</div><div style="font-size:.82rem;color:var(--ivory4);line-height:1.6">Rate &amp; review after every deal.</div></div>
+  <div class="card card-pad fade-up" style="animation-delay:.18s"><div style="font-size:1.8rem;margin-bottom:10px">💸</div><div style="font-family:var(--font-head);font-weight:700;color:var(--ivory);margin-bottom:6px">Student Prices</div><div style="font-size:.82rem;color:var(--ivory4);line-height:1.6">Fair deals within your own campus community.</div></div>`;
+});
+</script>
+</body>
+</html>
